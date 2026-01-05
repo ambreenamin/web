@@ -1,0 +1,30 @@
+<div class="todo-card" [ngClass]="{'completed': todo.completed}">
+  <div class="card-header">
+    <h3 [class.completed-title]="todo.completed">{{ todo.title }}</h3>
+    <span class="priority-badge" [ngStyle]="{'background-color': getPriorityColor()}">
+      {{ todo.priority }}
+    </span>
+  </div>
+  <p class="description">{{ todo.description }}</p>
+  <div class="card-footer">
+    <div class="dates">
+      <span *ngIf="todo.dueDate" class="due-date">
+        Due: {{ todo.dueDate | date:'short' }}
+      </span>
+      <span class="created-date">
+        Created: {{ todo.createdAt | date:'short' }}
+      </span>
+    </div>
+    <div class="actions">
+      <button 
+        (click)="onToggleComplete()" 
+        [class.completed-btn]="todo.completed"
+        class="toggle-btn">
+        {{ todo.completed ? '✓ Completed' : 'Mark Complete' }}
+      </button>
+      <button (click)="onEdit()" class="edit-btn">Edit</button>
+      <button (click)="onDelete()" class="delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+

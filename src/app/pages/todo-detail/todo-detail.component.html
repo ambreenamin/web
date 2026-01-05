@@ -1,0 +1,49 @@
+<div class="detail-container">
+  <button (click)="goBack()" class="back-btn">← Back to List</button>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="todo" class="todo-detail">
+    <div class="detail-header">
+      <h1 [class.completed]="todo.completed">{{ todo.title }}</h1>
+      <span class="priority-badge" [ngStyle]="{'background-color': getPriorityColor()}">
+        {{ todo.priority }}
+      </span>
+    </div>
+
+    <div class="detail-body">
+      <p class="description">{{ todo.description }}</p>
+      
+      <div class="detail-info">
+        <div class="info-item">
+          <strong>Status:</strong>
+          <span [ngClass]="{'completed': todo.completed, 'pending': !todo.completed}">
+            {{ todo.completed ? 'Completed' : 'Pending' }}
+          </span>
+        </div>
+        <div class="info-item" *ngIf="todo.dueDate">
+          <strong>Due Date:</strong>
+          <span>{{ todo.dueDate | date:'full' }}</span>
+        </div>
+        <div class="info-item">
+          <strong>Created:</strong>
+          <span>{{ todo.createdAt | date:'full' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <button 
+        (click)="onToggleComplete()" 
+        [class.completed-btn]="todo.completed"
+        class="toggle-btn">
+        {{ todo.completed ? 'Mark as Pending' : 'Mark as Complete' }}
+      </button>
+      <button (click)="onEdit()" class="edit-btn">Edit</button>
+      <button (click)="onDelete()" class="delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+

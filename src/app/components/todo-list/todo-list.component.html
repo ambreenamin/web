@@ -1,0 +1,14 @@
+<div class="todo-list">
+  <div *ngIf="todos.length === 0" class="empty-state">
+    <p>No todos found. Create your first todo!</p>
+  </div>
+  <div *ngFor="let todo of todos" class="todo-item">
+    <app-todo-card
+      [todo]="todo"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (toggleComplete)="onToggleComplete($event)">
+    </app-todo-card>
+  </div>
+</div>
+

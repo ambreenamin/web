@@ -1,0 +1,26 @@
+<div class="home-container">
+  <div class="header-section">
+    <h1>My Todo List</h1>
+    <button (click)="onAddTodo()" class="add-btn" [disabled]="showForm">+ Add New Todo</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <app-todo-form
+    *ngIf="showForm"
+    [todo]="editingTodo"
+    (submit)="onFormSubmit($event)"
+    (cancel)="onFormCancel()">
+  </app-todo-form>
+
+  <app-todo-list
+    *ngIf="!showForm"
+    [todos]="todos"
+    (edit)="onEditTodo($event)"
+    (delete)="onDeleteTodo($event)"
+    (toggleComplete)="onToggleComplete($event)">
+  </app-todo-list>
+</div>
+
